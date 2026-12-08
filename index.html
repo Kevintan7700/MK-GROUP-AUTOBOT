@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MK GROUP - AUTOBOT</title>
+
 <style>
 :root {
   --bg:#080d0c;
@@ -17,114 +18,297 @@
   --muted:#8b9b91;
   --red:#f06d6d;
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:radial-gradient(ellipse at top,#17251e 0%,#080d0c 55%);
-  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+  margin:0;
+  background:radial-gradient(ellipse at top,#17251e 0%,#080d0c 55%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
+
 button,input{font:inherit}
 button{cursor:pointer}
+
 .topbar{
-  height:70px;padding:0 5%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line);
-  background:rgba(8,13,12,.85);position:sticky;top:0;z-index:5;
-  backdrop-filter:blur(14px)
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,13,12,.85);
+  position:sticky;
+  top:0;
+  z-index:5;
+  backdrop-filter:blur(14px);
 }
-.brand{font-size:18px;font-weight:800;letter-spacing:1.5px}
+
+.brand{
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
 .brand span{color:var(--gold)}
 .status{font-size:12px;color:var(--green)}
-.container{max-width:1200px;margin:38px auto;padding:0 22px}
-.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+
+.container{
+  max-width:1200px;
+  margin:38px auto;
+  padding:0 22px;
+}
+
+.heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:25px;
+}
+
 .heading h1{font-size:27px;margin:0 0 8px}
 .heading p{margin:0;color:var(--muted);font-size:13px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+.cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
 .card{
   background:linear-gradient(145deg,#142019,#0d1512);
-  border:1px solid var(--line);border-radius:15px;overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
   box-shadow:0 15px 45px #0005;
 }
+
 .card-head{
-  padding:21px 22px;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--line)
+  padding:21px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
 }
-.card-head h2{font-size:17px;letter-spacing:1px;margin:0}
+
+.card-head h2{
+  font-size:17px;
+  letter-spacing:1px;
+  margin:0;
+}
+
 .card-head h2 span{color:var(--gold)}
 .count{font-size:11px;color:var(--muted)}
-.actions{padding:17px 20px;display:flex;gap:9px}
-input{
-  background:#080e0b;border:1px solid #34463a;color:white;
-  padding:12px 13px;border-radius:8px;outline:none;min-width:0;
+
+.actions{
+  padding:17px 20px;
+  display:flex;
+  gap:9px;
 }
+
+input{
+  background:#080e0b;
+  border:1px solid #34463a;
+  color:white;
+  padding:12px 13px;
+  border-radius:8px;
+  outline:none;
+  min-width:0;
+}
+
 input:focus{border-color:var(--gold)}
 .actions input{flex:1;width:100%}
+
 .btn{
-  border:1px solid var(--line);border-radius:8px;padding:11px 15px;
-  font-weight:700;font-size:12px;transition:.2s
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:11px 15px;
+  font-weight:700;
+  font-size:12px;
+  transition:.2s;
 }
-.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
-.add{background:linear-gradient(135deg,#b9954e,#e0c47f);color:#17150e;border:0}
+
+.btn:hover{
+  filter:brightness(1.15);
+  transform:translateY(-1px);
+}
+
+.add{
+  background:linear-gradient(135deg,#b9954e,#e0c47f);
+  color:#17150e;
+  border:0;
+}
+
 .edit{background:#20352b;color:#a9e8c9}
 .delete{background:#351d1d;color:#ffaaaa}
-.table-wrap{padding:0 20px 20px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:300px}
-th{
-  color:var(--muted);font-size:10px;letter-spacing:1px;
-  text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)
+
+.table-wrap{
+  padding:0 20px 20px;
+  overflow-x:auto;
 }
-td{padding:13px 10px;border-bottom:1px solid #ffffff0b;font-size:13px}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:300px;
+}
+
+th{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  text-align:left;
+  padding:12px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+td{
+  padding:13px 10px;
+  border-bottom:1px solid #ffffff0b;
+  font-size:13px;
+}
+
 tr:last-child td{border-bottom:0}
 .rownum{color:var(--muted);width:45px}
-.idvalue{font-weight:700;letter-spacing:.3px;overflow-wrap:anywhere}
+
+.idvalue{
+  font-weight:700;
+  letter-spacing:.3px;
+  overflow-wrap:anywhere;
+}
+
 .row-actions{display:flex;gap:6px}
 .row-actions button{padding:7px 9px;font-size:11px}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-.footer{text-align:center;color:#66766d;font-size:11px;margin:28px 0}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+}
+
+.footer{
+  text-align:center;
+  color:#66766d;
+  font-size:11px;
+  margin:28px 0;
+}
+
 .login-screen{
-  position:fixed;inset:0;background:#080d0c;z-index:20;
-  display:flex;align-items:center;justify-content:center;padding:20px
+  position:fixed;
+  inset:0;
+  background:#080d0c;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
+
 .login-box{
-  width:100%;max-width:370px;background:var(--panel);
-  border:1px solid var(--line);border-radius:16px;padding:30px;
-  text-align:center;box-shadow:0 20px 70px #0008
+  width:100%;
+  max-width:370px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 20px 70px #0008;
 }
+
 .login-box h2{letter-spacing:2px;margin:0 0 8px}
 .login-box p{color:var(--muted);font-size:13px;margin-bottom:25px}
-.login-box input{width:100%;margin-bottom:13px;text-align:center;letter-spacing:5px}
+
+.login-box input{
+  width:100%;
+  margin-bottom:13px;
+  text-align:center;
+  letter-spacing:5px;
+}
+
 .login-box button{width:100%}
-.message{font-size:12px;color:var(--red);min-height:18px;margin-top:10px}
+
+.message{
+  font-size:12px;
+  color:var(--red);
+  min-height:18px;
+  margin-top:10px;
+}
+
 .toast{
-  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
-  background:#1b2a21;border:1px solid var(--line);padding:13px 20px;
-  border-radius:9px;font-size:13px;display:none;z-index:30
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#1b2a21;
+  border:1px solid var(--line);
+  padding:13px 20px;
+  border-radius:9px;
+  font-size:13px;
+  display:none;
+  z-index:30;
 }
+
 .modal{
-  position:fixed;inset:0;background:#000a;z-index:15;
-  display:none;align-items:center;justify-content:center;padding:20px
+  position:fixed;
+  inset:0;
+  background:#000a;
+  z-index:15;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
+
 .modal-box{
-  width:100%;max-width:380px;background:var(--panel);
-  border:1px solid var(--line);border-radius:14px;padding:24px
+  width:100%;
+  max-width:380px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
 }
+
 .modal-box h3{margin:0 0 18px}
 .modal-box input{width:100%;margin-bottom:14px}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+}
+
 @media(max-width:760px){
   .cards{grid-template-columns:1fr}
-  .heading{align-items:flex-start;gap:12px;flex-direction:column}
+  .heading{
+    align-items:flex-start;
+    gap:12px;
+    flex-direction:column;
+  }
   .topbar{padding:0 18px}
   .container{margin:25px auto;padding:0 14px}
 }
 </style>
 </head>
+
 <body>
 
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
     <h2>MK <span style="color:var(--gold)">GROUP</span></h2>
     <p>AUTOBOT ID MANAGEMENT</p>
-    <input id="pinInput" type="password" placeholder="ENTER ACCESS PIN">
-    <button class="btn add" onclick="login()">LOGIN TO DASHBOARD</button>
+
+    <input
+      id="pinInput"
+      type="password"
+      placeholder="ENTER ACCESS PIN"
+    >
+
+    <button class="btn add" onclick="login()">
+      LOGIN TO DASHBOARD
+    </button>
+
     <div class="message" id="loginMessage"></div>
   </div>
 </div>
@@ -135,27 +319,50 @@ tr:last-child td{border-bottom:0}
 </header>
 
 <main class="container">
+
   <div class="heading">
     <div>
       <h1>ID Management</h1>
       <p>Manage your account IDs in one place.</p>
     </div>
-    <div style="font-size:11px;color:var(--muted)" id="lastSync">Waiting for connection...</div>
+
+    <div
+      style="font-size:11px;color:var(--muted)"
+      id="lastSync"
+    >
+      Waiting for connection...
+    </div>
   </div>
 
   <div class="cards">
+
     <section class="card">
       <div class="card-head">
         <h2><span>MEGA</span>111</h2>
         <div class="count" id="countMEGA111">0 RECORDS</div>
       </div>
+
       <div class="actions">
-        <input id="inputMEGA111" placeholder="Enter new ID..." autocomplete="off">
-        <button class="btn add" onclick="addID('MEGA111')">+ ADD</button>
+        <input
+          id="inputMEGA111"
+          placeholder="Enter new ID..."
+          autocomplete="off"
+        >
+
+        <button class="btn add" onclick="addID('MEGA111')">
+          + ADD
+        </button>
       </div>
+
       <div class="table-wrap">
         <table>
-          <thead><tr><th>NO.</th><th>ACCOUNT ID</th><th>ACTION</th></tr></thead>
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>ACCOUNT ID</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
           <tbody id="tableMEGA111"></tbody>
         </table>
       </div>
@@ -166,32 +373,63 @@ tr:last-child td{border-bottom:0}
         <h2><span>KING</span>555</h2>
         <div class="count" id="countKING555">0 RECORDS</div>
       </div>
+
       <div class="actions">
-        <input id="inputKING555" placeholder="Enter new ID..." autocomplete="off">
-        <button class="btn add" onclick="addID('KING555')">+ ADD</button>
+        <input
+          id="inputKING555"
+          placeholder="Enter new ID..."
+          autocomplete="off"
+        >
+
+        <button class="btn add" onclick="addID('KING555')">
+          + ADD
+        </button>
       </div>
+
       <div class="table-wrap">
         <table>
-          <thead><tr><th>NO.</th><th>ACCOUNT ID</th><th>ACTION</th></tr></thead>
+          <thead>
+            <tr>
+              <th>NO.</th>
+              <th>ACCOUNT ID</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
           <tbody id="tableKING555"></tbody>
         </table>
       </div>
     </section>
+
   </div>
 
-  <div class="footer">MK GROUP · PRIVATE ID MANAGEMENT SYSTEM</div>
+  <div class="footer">
+    MK GROUP · PRIVATE ID MANAGEMENT SYSTEM
+  </div>
+
 </main>
 
 <div class="modal" id="editModal">
   <div class="modal-box">
     <h3>Edit Account ID</h3>
-    <input id="editInput" placeholder="New account ID">
+
+    <input
+      id="editInput"
+      placeholder="New account ID"
+      autocomplete="off"
+    >
+
     <div class="modal-actions">
-      <button class="btn" onclick="closeEdit()">CANCEL</button>
-      <button class="btn add" onclick="saveEdit()">SAVE CHANGES</button>
+      <button class="btn" onclick="closeEdit()">
+        CANCEL
+      </button>
+
+      <button class="btn add" onclick="saveEdit()">
+        SAVE CHANGES
+      </button>
     </div>
   </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -201,22 +439,34 @@ let token = sessionStorage.getItem("mk_token") || "";
 let currentEdit = null;
 let refreshTimer = null;
 
+/* =========================
+   API REQUEST
+========================= */
+
 async function api(path, body = {}) {
   const response = await fetch(API + path, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(token ? { "Authorization": "Bearer " + token } : {})
+      ...(token ? {
+        "Authorization": "Bearer " + token
+      } : {})
     },
     body: JSON.stringify(body)
   });
 
   const result = await response.json();
+
   if (!response.ok || result.success === false) {
     throw new Error(result.error || "Request failed");
   }
+
   return result;
 }
+
+/* =========================
+   LOGIN
+========================= */
 
 async function login() {
   const pin = document.getElementById("pinInput").value.trim();
@@ -228,21 +478,36 @@ async function login() {
   }
 
   message.textContent = "Connecting...";
+
   try {
     const result = await api("/api/login", { pin });
+
     token = result.token;
     sessionStorage.setItem("mk_token", token);
+
     document.getElementById("loginScreen").style.display = "none";
+
     await loadAll();
+
+    if (refreshTimer) clearInterval(refreshTimer);
     refreshTimer = setInterval(loadAll, 10000);
+
     showToast("Login successful");
+
   } catch (error) {
     message.textContent = error.message || "Login failed.";
   }
 }
 
+/* =========================
+   LOAD SPREADSHEET
+========================= */
+
 async function loadSheet(name) {
-  const result = await api("/api/list", { spreadsheet: name });
+  const result = await api("/api/list", {
+    spreadsheet: name
+  });
+
   const data = result.data || {};
   const items = data.items || [];
   const tbody = document.getElementById("table" + name);
@@ -251,23 +516,48 @@ async function loadSheet(name) {
     (data.total ?? items.length) + " RECORDS";
 
   if (!items.length) {
-    tbody.innerHTML = '<tr><td colspan="3" class="empty">No IDs found</td></tr>';
+    tbody.innerHTML =
+      '<tr><td colspan="3" class="empty">No IDs found</td></tr>';
     return;
   }
 
   tbody.innerHTML = items.slice(-10).reverse().map((item, index) => `
     <tr>
       <td class="rownum">${items.length - index}</td>
-      <td class="idvalue">${escapeHTML(item.id)}</td>
+
+      <td class="idvalue">
+        ${escapeHTML(item.id)}
+      </td>
+
       <td>
         <div class="row-actions">
-          <button class="btn edit" onclick="openEdit('${name}',${Number(item.row)},${JSON.stringify(String(item.id)).replace(/'/g,"&#39;")})">EDIT</button>
-          <button class="btn delete" onclick="deleteID('${name}',${Number(item.row)})">DEL</button>
+
+          <button
+            class="btn edit"
+            type="button"
+            data-action="edit"
+            data-name="${name}"
+            data-row="${Number(item.row)}"
+            data-id="${escapeHTML(item.id)}"
+          >EDIT</button>
+
+          <button
+            class="btn delete"
+            type="button"
+            data-action="delete"
+            data-name="${name}"
+            data-row="${Number(item.row)}"
+          >DEL</button>
+
         </div>
       </td>
     </tr>
   `).join("");
 }
+
+/* =========================
+   LOAD ALL
+========================= */
 
 async function loadAll() {
   try {
@@ -275,8 +565,10 @@ async function loadAll() {
       loadSheet("MEGA111"),
       loadSheet("KING555")
     ]);
+
     document.getElementById("lastSync").textContent =
       "Last sync: " + new Date().toLocaleTimeString();
+
   } catch (error) {
     if (/token|unauthorized|auth/i.test(error.message)) {
       logout();
@@ -286,26 +578,52 @@ async function loadAll() {
   }
 }
 
+/* =========================
+   ADD ID
+========================= */
+
 async function addID(name) {
   const input = document.getElementById("input" + name);
   const id = input.value.trim();
-  if (!id) return showToast("Please enter an ID");
+
+  if (!id) {
+    return showToast("Please enter an ID");
+  }
 
   try {
-    await api("/api/add", { spreadsheet: name, id });
+    await api("/api/add", {
+      spreadsheet: name,
+      id: id
+    });
+
     input.value = "";
+
     await loadSheet(name);
+
     showToast(name + ": ID added successfully");
+
   } catch (error) {
     showToast(error.message);
   }
 }
 
+/* =========================
+   EDIT ID
+========================= */
+
 function openEdit(name, row, id) {
-  currentEdit = { name, row };
-  document.getElementById("editInput").value = id;
+  currentEdit = {
+    name: name,
+    row: Number(row)
+  };
+
+  const input = document.getElementById("editInput");
+
+  input.value = id;
   document.getElementById("editModal").style.display = "flex";
-  document.getElementById("editInput").focus();
+
+  input.focus();
+  input.select();
 }
 
 function closeEdit() {
@@ -315,60 +633,144 @@ function closeEdit() {
 
 async function saveEdit() {
   if (!currentEdit) return;
+
   const id = document.getElementById("editInput").value.trim();
-  if (!id) return showToast("ID cannot be empty");
+
+  if (!id) {
+    return showToast("ID cannot be empty");
+  }
 
   try {
-    await api("/api/edit", {
-      spreadsheet: currentEdit.name,
-      row: currentEdit.row,
-      id
-    });
     const name = currentEdit.name;
+    const row = currentEdit.row;
+
+    await api("/api/edit", {
+      spreadsheet: name,
+      row: row,
+      id: id
+    });
+
     closeEdit();
+
     await loadSheet(name);
+
     showToast("ID updated successfully");
+
   } catch (error) {
     showToast(error.message);
   }
 }
+
+/* =========================
+   DELETE ID
+========================= */
 
 async function deleteID(name, row) {
-  if (!confirm("Delete this ID and its entire spreadsheet row?")) return;
+  if (!confirm("Delete this ID and its entire spreadsheet row?")) {
+    return;
+  }
 
   try {
-    await api("/api/delete", { spreadsheet: name, row });
+    await api("/api/delete", {
+      spreadsheet: name,
+      row: Number(row)
+    });
+
     await loadSheet(name);
+
     showToast("ID deleted successfully");
+
   } catch (error) {
     showToast(error.message);
   }
 }
+
+/* =========================
+   BUTTON EVENT HANDLER
+   FIX FOR EDIT BUTTON
+========================= */
+
+document.addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-action]");
+
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const name = button.dataset.name;
+  const row = Number(button.dataset.row);
+
+  if (action === "edit") {
+    const id = button.dataset.id || "";
+    openEdit(name, row, id);
+  }
+
+  if (action === "delete") {
+    deleteID(name, row);
+  }
+});
+
+/* =========================
+   LOGOUT
+========================= */
 
 function logout() {
   token = "";
+
   sessionStorage.removeItem("mk_token");
-  if (refreshTimer) clearInterval(refreshTimer);
+
+  if (refreshTimer) {
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+
   document.getElementById("loginScreen").style.display = "flex";
 }
 
+/* =========================
+   HTML ESCAPE
+========================= */
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[c]);
 }
 
+/* =========================
+   TOAST MESSAGE
+========================= */
+
 function showToast(message) {
   const toast = document.getElementById("toast");
+
   toast.textContent = message;
   toast.style.display = "block";
+
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => toast.style.display = "none", 3000);
+
+  window.toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3000);
 }
+
+/* =========================
+   KEYBOARD SUPPORT
+========================= */
 
 document.getElementById("pinInput").addEventListener("keydown", e => {
   if (e.key === "Enter") login();
 });
+
+document.getElementById("editInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") saveEdit();
+
+  if (e.key === "Escape") closeEdit();
+});
+
 </script>
 </body>
 </html>
