@@ -286,6 +286,117 @@ tr:last-child td{border-bottom:0}
   justify-content:flex-end;
 }
 
+
+/* =========================
+   BANK / E-WALLET MONITOR
+========================= */
+.brand{
+  cursor:pointer;
+  user-select:none;
+  transition:color .2s ease;
+}
+.brand:hover{color:var(--gold)}
+.brand:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:6px;
+  border-radius:4px;
+}
+.brand::after{
+  content:"  ▾";
+  color:var(--gold);
+  font-size:11px;
+  opacity:.8;
+}
+.brand[aria-expanded="true"]::after{content:"  ▴"}
+
+.monitor-panel{
+  display:none;
+  margin-bottom:22px;
+  padding:18px;
+  background:linear-gradient(145deg,#142019,#0d1512);
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 15px 45px #0005;
+}
+.monitor-panel.is-open{display:block;animation:monitorIn .22s ease}
+@keyframes monitorIn{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.monitor-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.monitor-title h2{
+  margin:0;
+  font-size:14px;
+  letter-spacing:1.2px;
+}
+.monitor-title span{font-size:10px;color:var(--muted)}
+.monitor-group + .monitor-group{margin-top:16px}
+.monitor-group-title{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  margin:0 0 9px;
+}
+.monitor-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:9px;
+}
+.monitor-item{
+  width:100%;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 11px;
+  color:var(--text);
+  background:#080e0b;
+  border:1px solid #34463a;
+  border-radius:9px;
+  text-align:left;
+  transition:.18s ease;
+}
+.monitor-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+.monitor-item:disabled{opacity:.55;cursor:wait;transform:none}
+.monitor-name{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.35px;
+  overflow-wrap:anywhere;
+}
+.monitor-state{
+  flex:none;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.45px;
+}
+.monitor-item.online{border-color:rgba(32,197,138,.35)}
+.monitor-item.online .monitor-state{color:var(--green)}
+.monitor-item.offline{border-color:rgba(240,109,109,.35)}
+.monitor-item.offline .monitor-state{color:var(--red)}
+.monitor-loading,.monitor-error{
+  color:var(--muted);
+  font-size:12px;
+  padding:12px 2px;
+}
+.monitor-error{color:var(--red)}
+@media(max-width:900px){
+  .monitor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .monitor-panel{padding:14px}
+  .monitor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .monitor-item{padding:11px 9px}
+}
+
 @media(max-width:760px){
   .cards{grid-template-columns:1fr}
   .heading{
@@ -322,11 +433,34 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <header class="topbar">
-  <div class="brand">MK <span>GROUP</span> · AUTOBOT</div>
+  <div class="brand" id="brandToggle" role="button" tabindex="0"
+       aria-controls="monitorPanel" aria-expanded="false"
+       title="Show / hide Bank & E-Wallet Monitor">MK <span>GROUP</span> · AUTOBOT</div>
   <div class="status">● SYSTEM CONNECTED</div>
 </header>
 
 <main class="container">
+
+  <section class="monitor-panel" id="monitorPanel" aria-hidden="true">
+    <div class="monitor-title">
+      <h2>BANK / E-WALLET MONITOR</h2>
+      <span id="monitorSync">LIVE STATUS</span>
+    </div>
+
+    <div class="monitor-group">
+      <div class="monitor-group-title">E-WALLET</div>
+      <div class="monitor-grid" id="ewalletGrid">
+        <div class="monitor-loading">Loading status...</div>
+      </div>
+    </div>
+
+    <div class="monitor-group">
+      <div class="monitor-group-title">BANK</div>
+      <div class="monitor-grid" id="bankGrid">
+        <div class="monitor-loading">Loading status...</div>
+      </div>
+    </div>
+  </section>
 
   <div class="cards">
 
@@ -581,10 +715,14 @@ async function loadSheet(name) {
 
 async function loadAll() {
   try {
-    await Promise.all([
+    const tasks = [
       loadSheet("MEGA111"),
       loadSheet("KING555")
-    ]);
+    ];
+    if (document.getElementById("monitorPanel")?.classList.contains("is-open")) {
+      tasks.push(loadMonitor());
+    }
+    await Promise.all(tasks);
 
     document.getElementById("lastSync").textContent =
       "Last sync: " + new Date().toLocaleTimeString();
@@ -639,6 +777,127 @@ async function restoreSession() {
     }
   }
 }
+
+
+/* =========================
+   BANK / E-WALLET MONITOR
+========================= */
+
+const EWALLET_ORDER = ["DANA", "OVO", "GOPAY", "LINKAJA", "SHOPEEPAY"];
+const BANK_ORDER = ["BCA", "BNI", "MANDIRI", "BRI", "SEABANK", "CIMB NIAGA"];
+
+function normalizeMonitorName(name) {
+  return String(name || "").trim().toUpperCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+}
+
+function renderMonitorGroup(items, targetId, preferredOrder) {
+  const target = document.getElementById(targetId);
+  const orderMap = new Map(preferredOrder.map((name, index) => [name, index]));
+  const sorted = [...items].sort((a, b) => {
+    const aName = normalizeMonitorName(a.name);
+    const bName = normalizeMonitorName(b.name);
+    const aIndex = orderMap.has(aName) ? orderMap.get(aName) : 999;
+    const bIndex = orderMap.has(bName) ? orderMap.get(bName) : 999;
+    return aIndex - bIndex || aName.localeCompare(bName);
+  });
+
+  if (!sorted.length) {
+    target.innerHTML = '<div class="monitor-loading">No entries found in Google Sheets.</div>';
+    return;
+  }
+
+  target.innerHTML = sorted.map(item => {
+    const online = item.online === true;
+    return `
+      <button type="button"
+        class="monitor-item ${online ? "online" : "offline"}"
+        data-monitor-row="${Number(item.row)}"
+        data-monitor-online="${online ? "true" : "false"}"
+        title="Click to change ${escapeHTML(item.name)} status">
+        <span class="monitor-name">${escapeHTML(item.name)}</span>
+        <span class="monitor-state">${online ? "ONLINE" : "OFFLINE"}</span>
+      </button>`;
+  }).join("");
+}
+
+async function loadMonitor() {
+  const sync = document.getElementById("monitorSync");
+  try {
+    const result = await api("/api/monitor/list");
+    const items = result.data?.items || [];
+    const ewalletNames = new Set(EWALLET_ORDER);
+    const ewallets = items.filter(item => ewalletNames.has(normalizeMonitorName(item.name)));
+    const banks = items.filter(item => !ewalletNames.has(normalizeMonitorName(item.name)));
+
+    renderMonitorGroup(ewallets, "ewalletGrid", EWALLET_ORDER);
+    renderMonitorGroup(banks, "bankGrid", BANK_ORDER);
+    sync.textContent = "UPDATED " + new Date().toLocaleTimeString();
+  } catch (error) {
+    if (error.status === 401) {
+      logout();
+      return;
+    }
+    document.getElementById("ewalletGrid").innerHTML =
+      '<div class="monitor-error">Unable to load status.</div>';
+    document.getElementById("bankGrid").innerHTML =
+      '<div class="monitor-error">' + escapeHTML(error.message) + '</div>';
+    sync.textContent = "SYNC ERROR";
+  }
+}
+
+async function toggleMonitorStatus(button) {
+  if (button.disabled) return;
+
+  const row = Number(button.dataset.monitorRow);
+  const currentOnline = button.dataset.monitorOnline === "true";
+  const nextOnline = !currentOnline;
+
+  button.disabled = true;
+  const label = button.querySelector(".monitor-state");
+  if (label) label.textContent = "SAVING";
+
+  try {
+    await api("/api/monitor/update", {
+      row,
+      online: nextOnline
+    });
+    await loadMonitor();
+    showToast("Monitor status updated");
+  } catch (error) {
+    if (error.status === 401) {
+      logout();
+    } else {
+      showToast(error.message || "Failed to update status");
+      await loadMonitor();
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function toggleMonitorPanel() {
+  const panel = document.getElementById("monitorPanel");
+  const brand = document.getElementById("brandToggle");
+  const isOpen = panel.classList.toggle("is-open");
+
+  panel.setAttribute("aria-hidden", String(!isOpen));
+  brand.setAttribute("aria-expanded", String(isOpen));
+
+  if (isOpen && token) loadMonitor();
+}
+
+document.getElementById("brandToggle").addEventListener("click", toggleMonitorPanel);
+document.getElementById("brandToggle").addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    toggleMonitorPanel();
+  }
+});
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-monitor-row]");
+  if (button) toggleMonitorStatus(button);
+});
 
 /* =========================
    ADD ID
