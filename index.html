@@ -790,19 +790,38 @@ function normalizeMonitorName(name) {
   return String(name || "").trim().toUpperCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
 }
 
-function renderMonitorGroup(items, targetId, preferredOrder) {
+// Sheet names may be stored as "E-wallet / DANA" or "Bank / BCA".
+// Strip the category prefix for grouping, sorting and matching, but keep
+// the original sheet label visible in the dashboard.
+function monitorServiceName(name) {
+  return normalizeMonitorName(name)
+    .replace(/^E\s*WALLET\s*\/\s*/, "")
+    .replace(/^EWALLET\s*\/\s*/, "")
+    .replace(/^BANK\s*\/\s*/, "")
+    .trim();
+}
+
+function isEwalletItem(item) {
+  const fullName = normalizeMonitorName(item.name);
+  const serviceName = monitorServiceName(item.name);
+  return fullName.startsWith("E WALLET /") ||
+    fullName.startsWith("EWALLET /") ||
+    EWALLET_ORDER.includes(serviceName);
+}
+
+function renderMonitorGroup(items, targetId, preferredOrder, emptyMessage) {
   const target = document.getElementById(targetId);
   const orderMap = new Map(preferredOrder.map((name, index) => [name, index]));
   const sorted = [...items].sort((a, b) => {
-    const aName = normalizeMonitorName(a.name);
-    const bName = normalizeMonitorName(b.name);
+    const aName = monitorServiceName(a.name);
+    const bName = monitorServiceName(b.name);
     const aIndex = orderMap.has(aName) ? orderMap.get(aName) : 999;
     const bIndex = orderMap.has(bName) ? orderMap.get(bName) : 999;
     return aIndex - bIndex || aName.localeCompare(bName);
   });
 
   if (!sorted.length) {
-    target.innerHTML = '<div class="monitor-loading">No entries found in Google Sheets.</div>';
+    target.innerHTML = '<div class="monitor-loading">' + escapeHTML(emptyMessage) + '</div>';
     return;
   }
 
@@ -825,12 +844,11 @@ async function loadMonitor() {
   try {
     const result = await api("/api/monitor/list");
     const items = result.data?.items || [];
-    const ewalletNames = new Set(EWALLET_ORDER);
-    const ewallets = items.filter(item => ewalletNames.has(normalizeMonitorName(item.name)));
-    const banks = items.filter(item => !ewalletNames.has(normalizeMonitorName(item.name)));
+    const ewallets = items.filter(isEwalletItem);
+    const banks = items.filter(item => !isEwalletItem(item));
 
-    renderMonitorGroup(ewallets, "ewalletGrid", EWALLET_ORDER);
-    renderMonitorGroup(banks, "bankGrid", BANK_ORDER);
+    renderMonitorGroup(ewallets, "ewalletGrid", EWALLET_ORDER, "No e-wallet entries found in Google Sheets.");
+    renderMonitorGroup(banks, "bankGrid", BANK_ORDER, "No bank entries found in Google Sheets.");
     sync.textContent = "UPDATED " + new Date().toLocaleTimeString();
   } catch (error) {
     if (error.status === 401) {
